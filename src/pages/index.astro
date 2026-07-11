@@ -1,11 +1,91 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import GameCard from '../components/GameCard.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { site } from '../data/site';
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Pratyush Upadhyay</title>
-  </head>
-  <body>
-    <h1>Scaffold OK</h1>
-  </body>
-</html>
+<Layout title={`${site.name} — Backend Engineer`} description={site.intro}>
+  <Hero />
+  <main>
+    <Section id="games" title="Games I've Built" sub="Event Horizon Arcade">
+      <div class="games-grid">
+        {site.games.map((game) => <GameCard game={game} />)}
+      </div>
+    </Section>
+
+    <Section id="work" title={site.work.company} sub="Gravitational Field · Experience">
+      <div class="roles">
+        {site.work.roles.map((role) => (
+          <p class="role"><strong>{role.title}</strong> <span>{role.period}</span></p>
+        ))}
+      </div>
+      <div class="work-grid">
+        {site.work.highlights.map((h) => <WorkCard title={h.title} detail={h.detail} />)}
+      </div>
+      <p class="edu">{site.education}</p>
+    </Section>
+
+    <Section id="projects" title="Projects" sub="Deep Space Probes">
+      <div class="work-grid">
+        {site.projects.map((p) => (
+          <article class="card">
+            <h3 class="proj-title">{p.title}</h3>
+            <p class="proj-tech">{p.tech}</p>
+            <p>{p.detail}</p>
+            <a class="btn" href={p.sourceUrl} target="_blank" rel="noopener">Source</a>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <Section id="skills" title="Skills" sub="Orbital Mechanics">
+      <div class="skills">
+        {site.skills.map((sg) => (
+          <div class="skill-group">
+            <h3>{sg.group}</h3>
+            <div>{sg.items.map((item) => <span class="chip">{item}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </Section>
+
+    <Section id="contact" title="Get In Touch" sub="Transmission · Contact">
+      <p class="contact-line">
+        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+      </p>
+      <div class="contact-links">
+        {site.contact.links.map((l) => (
+          <a class="btn" href={l.url} target="_blank" rel="noopener">{l.label}</a>
+        ))}
+        <a class="btn btn-primary" href={site.contact.resume} download>Download Resume</a>
+      </div>
+      <footer class="footer">© {new Date().getFullYear()} {site.name} · built with Astro and one black hole</footer>
+    </Section>
+  </main>
+
+  <style>
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.6rem;
+    }
+    .roles { margin-bottom: 1.6rem; }
+    .role { margin: 0.2rem 0; }
+    .role span { color: var(--muted); margin-left: 0.6rem; font-size: 0.9rem; }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.4rem;
+    }
+    .edu { color: var(--muted); margin-top: 1.8rem; font-size: 0.95rem; }
+    .proj-title { margin: 0 0 0.1rem; color: var(--accent-soft); }
+    .proj-tech { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 0.6rem; }
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; }
+    .skill-group h3 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--accent-soft); }
+    .contact-line { font-size: 1.2rem; margin: 0 0 1.4rem; }
+    .contact-links { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .footer { margin-top: 4rem; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</Layout>

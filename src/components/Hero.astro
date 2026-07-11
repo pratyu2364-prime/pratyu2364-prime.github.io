@@ -1,0 +1,57 @@
+---
+import BlackHole from './BlackHole.astro';
+import { site } from '../data/site';
+---
+<header class="hero">
+  <BlackHole />
+  <div class="hero-content">
+    <h1>{site.name}</h1>
+    <p class="tagline">{site.tagline}</p>
+    <p class="intro">{site.intro}</p>
+    <nav class="cta">
+      <a class="btn btn-primary" href="#games">Play My Games</a>
+      <a class="btn" href="#work">Work</a>
+      <a class="btn" href={site.contact.resume} download>Resume</a>
+    </nav>
+  </div>
+  <a class="scroll-hint" href="#games" aria-label="Scroll down">▾</a>
+</header>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: 0 1.5rem 14vh;
+    max-width: 720px;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    margin: 0 0 0.4rem;
+    text-shadow: 0 0 30px rgba(255, 154, 60, 0.35);
+  }
+  .tagline {
+    color: var(--accent-soft);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    margin: 0 0 1rem;
+  }
+  .intro { color: var(--muted); margin: 0 0 1.8rem; }
+  .cta { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+  .scroll-hint {
+    position: absolute;
+    bottom: 2vh;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 1.4rem;
+  }
+</style>
