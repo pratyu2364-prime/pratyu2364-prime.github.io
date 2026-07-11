@@ -1,10 +1,11 @@
 :root {
   --bg: #060810;
   --text: #e8ecf4;
-  --muted: #8b93a7;
+  --muted: #98a0b5;
   --accent: #ff9a3c;
   --accent-soft: #ffd9a0;
-  --card: rgba(20, 26, 44, 0.72);
+  --violet: #7c5cff;
+  --card: rgba(17, 22, 40, 0.72);
   --border: rgba(139, 147, 167, 0.22);
 }
 
@@ -16,12 +17,12 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.6;
+  font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.65;
   overflow-x: hidden;
 }
 
-h1, h2, h3 { line-height: 1.2; letter-spacing: 0.02em; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: 0.01em; }
 
 a { color: var(--accent-soft); }
 
@@ -29,61 +30,114 @@ a { color: var(--accent-soft); }
   position: relative;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 5rem 1.5rem;
+  padding: 6rem 1.5rem;
 }
 
 .section-title {
-  font-size: 1.9rem;
-  margin: 0 0 0.4rem;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  margin: 0 0 0.5rem;
+  background: linear-gradient(92deg, var(--text) 30%, var(--accent-soft) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  width: fit-content;
 }
 
 .section-sub {
-  color: var(--muted);
-  margin: 0 0 2.2rem;
-  font-size: 0.95rem;
+  color: var(--accent);
+  margin: 0 0 2.6rem;
+  font-size: 0.82rem;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.28em;
+}
+
+.section-sub::before {
+  content: '';
+  display: inline-block;
+  width: 2.2rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  margin-right: 0.7rem;
+  vertical-align: middle;
 }
 
 .card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  position: relative;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(155deg, rgba(255, 154, 60, 0.5), rgba(139, 147, 167, 0.12) 40%, rgba(124, 92, 255, 0.35)) border-box;
+  border: 1px solid transparent;
+  border-radius: 16px;
   padding: 1.4rem;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.5),
+    0 0 32px rgba(255, 154, 60, 0.13);
 }
 
 .chip {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
+  padding: 0.28rem 0.8rem;
   margin: 0.2rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   font-size: 0.85rem;
   color: var(--text);
-  background: rgba(255, 154, 60, 0.07);
+  background: rgba(255, 154, 60, 0.06);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.chip:hover {
+  border-color: rgba(255, 154, 60, 0.6);
+  background: rgba(255, 154, 60, 0.14);
+  transform: translateY(-1px);
 }
 
 .btn {
   display: inline-block;
-  padding: 0.55rem 1.3rem;
-  border-radius: 10px;
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
   border: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  background: rgba(17, 22, 40, 0.5);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
-.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(255, 154, 60, 0.25); }
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 154, 60, 0.55);
+  box-shadow: 0 8px 28px rgba(255, 154, 60, 0.22);
+}
 
 .btn-primary {
   background: linear-gradient(135deg, var(--accent), #ff6a2b);
-  border: none;
+  border: 1px solid transparent;
   color: #14060b;
+  box-shadow: 0 4px 20px rgba(255, 122, 43, 0.35);
+}
+
+/* scroll-reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  .btn, .card, .chip { transition: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }

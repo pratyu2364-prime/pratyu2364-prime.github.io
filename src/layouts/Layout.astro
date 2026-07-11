@@ -1,5 +1,6 @@
 ---
 import Starfield from '../components/Starfield.astro';
+import Nav from '../components/Nav.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -18,10 +19,61 @@ const { title, description } = Astro.props;
       rel="icon"
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕳️</text></svg>"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
     <title>{title}</title>
   </head>
   <body>
     <Starfield />
+    <div class="nebula" aria-hidden="true"></div>
+    <Nav />
     <slot />
+
+    <style>
+      .nebula {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 55% 40% at 85% 12%, rgba(124, 92, 255, 0.09), transparent 70%),
+          radial-gradient(ellipse 50% 35% at 8% 78%, rgba(255, 122, 43, 0.07), transparent 70%),
+          radial-gradient(ellipse 40% 30% at 60% 95%, rgba(64, 120, 255, 0.05), transparent 70%);
+      }
+    </style>
+
+    <script>
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        const sections = document.querySelectorAll('.section');
+        const targets: HTMLElement[] = [];
+        sections.forEach((sec) => {
+          const els = sec.querySelectorAll<HTMLElement>(
+            '.section-sub, .section-title, .card, .skill-group, .roles, .edu, .contact-line, .contact-links, .footer'
+          );
+          els.forEach((el, i) => {
+            el.classList.add('reveal');
+            el.style.transitionDelay = `${Math.min(i, 6) * 70}ms`;
+            targets.push(el);
+          });
+        });
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                (e.target as HTMLElement).classList.add('in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.12 }
+        );
+        targets.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>

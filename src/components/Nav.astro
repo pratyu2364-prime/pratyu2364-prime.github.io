@@ -1,0 +1,55 @@
+---
+const links = [
+  { href: '#games', label: 'Games' },
+  { href: '#work', label: 'Work' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+<nav class="topnav">
+  <a class="brand" href="#top">P<span>·</span>U</a>
+  <div class="links">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </div>
+</nav>
+
+<style>
+  .topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1.5rem;
+    background: rgba(6, 8, 16, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(139, 147, 167, 0.14);
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .brand span { color: var(--accent); }
+  .links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  .links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.15s ease;
+  }
+  .links a:hover { color: var(--accent-soft); }
+  @media (max-width: 560px) {
+    .links { gap: 0.9rem; }
+    .links a { font-size: 0.75rem; }
+  }
+</style>
