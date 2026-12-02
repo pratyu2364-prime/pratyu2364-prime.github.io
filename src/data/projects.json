@@ -1,0 +1,178 @@
+[
+  {
+    "title": "Himalayan Run",
+    "description": "Race from Manali toward Rohtang. Slipstream behind rivals, hit boost pads and chase your best time on a mountain road.",
+    "group": "Games",
+    "image": "/screenshots/race.jpg",
+    "source": "https://github.com/pratyu2364-prime/race",
+    "demo": "https://pratyu2364-prime.github.io/race/"
+  },
+  {
+    "title": "Feathercourt",
+    "description": "Place badminton shots with movement-linked aiming and test your timing against three AI levels.",
+    "group": "Games",
+    "image": "/screenshots/feathercourt.jpg",
+    "source": "https://github.com/pratyu2364-prime/feathercourt",
+    "demo": "https://pratyu2364-prime.github.io/feathercourt/"
+  },
+  {
+    "title": "Rally Table Tennis",
+    "description": "Control pace and spin with your stroke in a single-player 3D table tennis match.",
+    "group": "Games",
+    "image": "/screenshots/rally-table-tennis.jpg",
+    "source": "https://github.com/pratyu2364-prime/rally-table-tennis",
+    "demo": "https://pratyu2364-prime.github.io/rally-table-tennis/"
+  },
+  {
+    "title": "Gully Run",
+    "description": "Explore an open-world driving sandbox built with JavaScript and Canvas.",
+    "group": "Games",
+    "image": "/screenshots/my_gta.png",
+    "source": "https://github.com/pratyu2364-prime/my_gta",
+    "demo": "https://pratyu2364-prime.github.io/my_gta/"
+  },
+  {
+    "title": "Pixel Dweller",
+    "description": "Tend a little pixel world at your own pace in this browser-based Godot life sim.",
+    "group": "Games",
+    "image": "/screenshots/pixel-dweller.png",
+    "source": "https://github.com/pratyu2364-prime/pixel-dweller",
+    "demo": "https://pratyu2364-prime.github.io/pixel-dweller/"
+  },
+  {
+    "title": "The Stacks",
+    "description": "Track your reading and build a personal library you can walk through in 3D.",
+    "group": "Apps",
+    "image": "/screenshots/the-stacks.jpg",
+    "source": "https://github.com/pratyu2364-prime/the-stacks",
+    "demo": "https://pratyu2364-prime.github.io/the-stacks/"
+  },
+  {
+    "title": "Chashma Ghar",
+    "description": "Explore a clickable optical retail prototype for managing the day-to-day work of an eyewear store.",
+    "group": "Apps",
+    "image": "/screenshots/chashma-ghar-preview.jpg",
+    "source": "https://github.com/pratyu2364-prime/chashma-ghar-preview",
+    "demo": "https://pratyu2364-prime.github.io/chashma-ghar-preview/"
+  },
+  {
+    "title": "Job Hunt",
+    "description": "Manage a job search from the terminal with Claude Code workflows for researching roles and preparing applications.",
+    "group": "Engineering",
+    "image": "/screenshots/job-hunt.jpg",
+    "source": "https://github.com/pratyu2364-prime/job-hunt",
+    "demo": null
+  },
+  {
+    "title": "Dynamic Ingestor",
+    "description": "Turn HTML tables into PostgreSQL records through a Go ingestion pipeline backed by Kafka.",
+    "group": "Engineering",
+    "image": "/screenshots/Dynamic-Ingestor.jpg",
+    "source": "https://github.com/pratyu2364/Dynamic-Ingestor",
+    "demo": null
+  },
+  {
+    "title": "AlgoCurostic",
+    "description": "Collect problems from LeetCode and Codeforces, enrich their metadata and search the collection for practice.",
+    "group": "Engineering",
+    "image": "/screenshots/AlgoCurostic.jpg",
+    "source": "https://github.com/pratyu2364/AlgoCurostic",
+    "demo": null
+  },
+  {
+    "title": "Flight Booking System",
+    "description": "A flight booking frontend and backend with Docker Compose and Kubernetes deployment configurations.",
+    "group": "Engineering",
+    "image": "/screenshots/Flight-Booking-System.jpg",
+    "source": "https://github.com/pratyu2364/Flight-Booking-System",
+    "demo": null
+  },
+  {
+    "title": "Healthcare Consent Manager",
+    "description": "Coordinate patients, hospitals and consent records across Spring services with service discovery.",
+    "group": "Engineering",
+    "image": "/screenshots/Healthcare-Consent-Management-System.jpg",
+    "source": "https://github.com/pratyu2364/Healthcare-Consent-Management-System",
+    "demo": null
+  },
+  {
+    "title": "Satellite Vegetation & Water Indices",
+    "description": "Calculate vegetation and water indices from multispectral DynamicEarthNet satellite imagery.",
+    "group": "Engineering",
+    "image": "/screenshots/NDVI-and-MNDWI-for-GeoSpatialData.jpg",
+    "source": "https://github.com/pratyu2364/NDVI-and-MNDWI-for-GeoSpatialData",
+    "demo": null
+  },
+  {
+    "title": "Splitwisely",
+    "description": "A web app for recording shared bills and splitting expenses between participants.",
+    "group": "Engineering",
+    "image": "/screenshots/Splitwisely.jpg",
+    "source": "https://github.com/pratyu2364/Splitwisely",
+    "demo": null
+  },
+  {
+    "title": "Server–Client Quiz",
+    "description": "Three clients compete to buzz in and answer timed questions sent by a Python server.",
+    "group": "Engineering",
+    "image": "/screenshots/server_client_quiz.jpg",
+    "source": "https://github.com/pratyu2364/server_client_quiz",
+    "demo": null
+  },
+  {
+    "title": "Obstacle Dodging Game",
+    "description": "A Unity game built around steering clear of obstacles.",
+    "group": "Engineering",
+    "image": "/screenshots/ObstacleDodgingGame.jpg",
+    "source": "https://github.com/pratyu2364/ObstacleDodgingGame",
+    "demo": null
+  },
+  {
+    "title": "PPM Image Modifier",
+    "description": "A C++ image-processing exercise using plain-text PPM images, including a star field and a blackbuck.",
+    "group": "Engineering",
+    "image": "/screenshots/cpp_ppm_modifier.jpg",
+    "source": "https://github.com/pratyu2364/cpp_ppm_modifier",
+    "demo": null
+  },
+  {
+    "title": "Test Evaluation System",
+    "description": "A test evaluation project organized into a CRUD application and a set of microservices.",
+    "group": "Engineering",
+    "image": "/screenshots/-Test-Evaluation-System.jpg",
+    "source": "https://github.com/pratyu2364/-Test-Evaluation-System",
+    "demo": null
+  },
+  {
+    "title": "Data Structures in C",
+    "description": "Implementations of linked lists, sorting, hashing and cycle detection for studying algorithms in C.",
+    "group": "Engineering",
+    "image": "/screenshots/ds_algo.jpg",
+    "source": "https://github.com/pratyu2364/ds_algo",
+    "demo": null
+  },
+  {
+    "title": "Calculator Delivery Pipeline",
+    "description": "Build and test a Java calculator with Maven, package it in Docker and automate delivery with Jenkins.",
+    "group": "Engineering",
+    "image": "/screenshots/Mini-Project.jpg",
+    "source": "https://github.com/pratyu2364/Mini-Project",
+    "demo": null
+  },
+  {
+    "title": "Java Calculator",
+    "description": "A Java calculator implementation with unit tests and a Docker build for a technical assessment.",
+    "group": "Engineering",
+    "image": "/screenshots/TracableAi-OA-2.jpg",
+    "source": "https://github.com/pratyu2364/TracableAi-OA-2",
+    "demo": null
+  },
+  {
+    "title": "Jenkins Test Repository",
+    "description": "A small repository for experimenting with Jenkins workflows.",
+    "group": "Engineering",
+    "image": "/screenshots/Jenkins-test-repo.jpg",
+    "source": "https://github.com/pratyu2364/Jenkins-test-repo",
+    "demo": null
+  }
+]

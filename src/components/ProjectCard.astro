@@ -1,0 +1,27 @@
+---
+import projects from '../data/projects.json';
+interface Props { project: (typeof projects)[number] }
+const { project } = Astro.props;
+---
+<article class="card project">
+  <img src={project.image} alt={project.title + (project.demo ? ' in use' : ' public repository')} loading="lazy" width="960" height="540" />
+  <div class="body">
+    <small>{project.demo ? project.group : 'Source preview'}</small>
+    <h3>{project.title}</h3>
+    <p>{project.description}</p>
+    <div class="actions">
+      {project.demo && <a href={project.demo}>{project.group === 'Games' ? 'Play game' : 'Open demo'} ↗</a>}
+      <a href={project.source}>View source ↗</a>
+    </div>
+  </div>
+</article>
+<style>
+  .project {padding:0;overflow:hidden;display:flex;flex-direction:column}
+  img {width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
+  .body {padding:1.25rem;display:flex;flex:1;flex-direction:column}
+  small {color:var(--accent);text-transform:uppercase;letter-spacing:.14em}
+  h3 {font-size:1.35rem;line-height:1.2;margin:.45rem 0}
+  p {color:var(--muted);margin:.25rem 0 1.25rem}
+  .actions {margin-top:auto;display:flex;gap:1.2rem}
+  a {color:var(--accent-soft);text-underline-offset:.25em}
+</style>

@@ -1,12 +1,3 @@
-export interface GameEntry {
-  title: string;
-  blurb: string;
-  playUrl: string;
-  sourceUrl: string;
-  image: string | null; // public path, or null for gradient placeholder
-  tech: string;
-}
-
 export interface WorkHighlight {
   title: string;
   detail: string;
@@ -23,26 +14,6 @@ export const site = {
   intro:
     'Backend engineer with 2 years building distributed systems in production at Meesho. I use agentic developer tooling — Claude Code skills, MCP integrations, autonomous CI agents — to raise engineering throughput.',
   education: 'IIIT Bangalore — Integrated M.Tech, Computer Science (2019–2024)',
-  games: [
-    {
-      title: 'Gully Run',
-      blurb:
-        'Own the streets — an open-world driving sandbox in vanilla JavaScript, playable right in your browser.',
-      playUrl: 'https://pratyu2364-prime.github.io/my_gta/',
-      sourceUrl: 'https://github.com/pratyu2364-prime/my_gta',
-      image: '/screenshots/my_gta.png',
-      tech: 'JavaScript · Canvas',
-    },
-    {
-      title: 'Pixel Dweller',
-      blurb:
-        'Cozy 2D life-sim — tend a little world at your own pace. Built in Godot, exported for the web.',
-      playUrl: 'https://pratyu2364-prime.github.io/pixel-dweller/',
-      sourceUrl: 'https://github.com/pratyu2364-prime/pixel-dweller',
-      image: '/screenshots/pixel-dweller.png',
-      tech: 'Godot · GDScript',
-    },
-  ] satisfies GameEntry[],
   work: {
     company: 'Meesho',
     roles: [
@@ -72,15 +43,6 @@ export const site = {
       },
     ] satisfies WorkHighlight[],
   },
-  projects: [
-    {
-      title: 'job-hunt',
-      detail:
-        'AI-optimal, single-user job-search tool driven by Claude Code: find jobs, track them, and tailor resumes and applications from the terminal.',
-      sourceUrl: 'https://github.com/pratyu2364-prime/job-hunt',
-      tech: 'Python · Claude Code',
-    },
-  ],
   skills: [
     { group: 'Languages', items: ['Golang', 'Java', 'C++'] },
     {

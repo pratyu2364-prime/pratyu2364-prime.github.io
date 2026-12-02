@@ -2,17 +2,19 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
-import GameCard from '../components/GameCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import projects from '../data/projects.json';
 import WorkCard from '../components/WorkCard.astro';
 import { site } from '../data/site';
 ---
 <Layout title={`${site.name} — Backend Engineer`} description={site.intro}>
   <Hero />
   <main>
-    <Section id="games" title="Games I've Built" sub="Event Horizon Arcade">
-      <div class="games-grid">
-        {site.games.map((game) => <GameCard game={game} />)}
-      </div>
+    <Section id="games" title="Playable games" sub="Game development">
+      <div class="games-grid">{projects.filter(p => p.group === 'Games').map(project => <ProjectCard {project} />)}</div>
+    </Section>
+    <Section id="projects" title="Apps & engineering" sub="Project collection">
+      <div class="games-grid">{projects.filter(p => p.group !== 'Games').map(project => <ProjectCard {project} />)}</div>
     </Section>
 
     <Section id="work" title={site.work.company} sub="Gravitational Field · Experience">
@@ -25,19 +27,6 @@ import { site } from '../data/site';
         {site.work.highlights.map((h) => <WorkCard title={h.title} detail={h.detail} />)}
       </div>
       <p class="edu">{site.education}</p>
-    </Section>
-
-    <Section id="projects" title="Projects" sub="Deep Space Probes">
-      <div class="work-grid">
-        {site.projects.map((p) => (
-          <article class="card">
-            <h3 class="proj-title">{p.title}</h3>
-            <p class="proj-tech">{p.tech}</p>
-            <p>{p.detail}</p>
-            <a class="btn" href={p.sourceUrl} target="_blank" rel="noopener">Source</a>
-          </article>
-        ))}
-      </div>
     </Section>
 
     <Section id="skills" title="Skills" sub="Orbital Mechanics">
@@ -68,7 +57,7 @@ import { site } from '../data/site';
   <style>
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: 1.6rem;
     }
     .roles { margin-bottom: 1.6rem; }
