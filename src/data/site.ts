@@ -10,9 +10,9 @@ export interface LinkEntry {
 
 export const site = {
   name: 'Pratyush Upadhyay',
-  tagline: 'Backend Engineer · Distributed Systems · Agentic Tooling',
-  intro:
-    'Backend engineer with 2 years building distributed systems in production at Meesho. I use agentic developer tooling — Claude Code skills, MCP integrations, autonomous CI agents — to raise engineering throughput.',
+  tagline: 'Backend engineer at Meesho',
+  intro: 'Hi, I’m Pratyush. I like figuring out complex problems, especially how to keep distributed systems running smoothly as they grow.',
+  interests: 'Lately I’ve been exploring human behaviour, neuroscience, advanced maths and economics. Away from the keyboard, I play chess and competitive badminton, and I watch F1.',
   education: 'IIIT Bangalore — Integrated M.Tech, Computer Science (2019–2024)',
   work: {
     company: 'Meesho',

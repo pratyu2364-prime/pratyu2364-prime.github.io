@@ -17,7 +17,7 @@ import { site } from '../data/site';
       <div class="games-grid">{projects.filter(p => p.group !== 'Games').map(project => <ProjectCard {project} />)}</div>
     </Section>
 
-    <Section id="work" title={site.work.company} sub="Gravitational Field · Experience">
+    <Section id="work" title={site.work.company} sub="Experience">
       <div class="roles">
         {site.work.roles.map((role) => (
           <p class="role"><strong>{role.title}</strong> <span>{role.period}</span></p>
@@ -29,7 +29,7 @@ import { site } from '../data/site';
       <p class="edu">{site.education}</p>
     </Section>
 
-    <Section id="skills" title="Skills" sub="Orbital Mechanics">
+    <Section id="skills" title="Skills" sub="Technical toolkit">
       <div class="skills">
         {site.skills.map((sg) => (
           <div class="skill-group">
@@ -40,7 +40,7 @@ import { site } from '../data/site';
       </div>
     </Section>
 
-    <Section id="contact" title="Get In Touch" sub="Transmission · Contact">
+    <Section id="contact" title="Get In Touch" sub="Contact">
       <p class="contact-line">
         <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
       </p>

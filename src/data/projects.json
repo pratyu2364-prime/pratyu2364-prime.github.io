@@ -150,29 +150,5 @@
     "image": "/screenshots/ds_algo.jpg",
     "source": "https://github.com/pratyu2364/ds_algo",
     "demo": null
-  },
-  {
-    "title": "Calculator Delivery Pipeline",
-    "description": "Build and test a Java calculator with Maven, package it in Docker and automate delivery with Jenkins.",
-    "group": "Engineering",
-    "image": "/screenshots/Mini-Project.jpg",
-    "source": "https://github.com/pratyu2364/Mini-Project",
-    "demo": null
-  },
-  {
-    "title": "Java Calculator",
-    "description": "A Java calculator implementation with unit tests and a Docker build for a technical assessment.",
-    "group": "Engineering",
-    "image": "/screenshots/TracableAi-OA-2.jpg",
-    "source": "https://github.com/pratyu2364/TracableAi-OA-2",
-    "demo": null
-  },
-  {
-    "title": "Jenkins Test Repository",
-    "description": "A small repository for experimenting with Jenkins workflows.",
-    "group": "Engineering",
-    "image": "/screenshots/Jenkins-test-repo.jpg",
-    "source": "https://github.com/pratyu2364/Jenkins-test-repo",
-    "demo": null
   }
 ]

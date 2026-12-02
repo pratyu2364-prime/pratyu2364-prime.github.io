@@ -5,13 +5,14 @@ import { site } from '../data/site';
 <header class="hero" id="top">
   <BlackHole />
   <div class="hero-content">
-    <p class="kicker">Software engineer &amp; game developer</p>
+    <p class="kicker">{site.tagline}</p>
     <h1>{site.name}</h1>
-    <p class="tagline">{site.tagline}</p>
+
     <p class="intro">{site.intro}</p>
+    <p class="interests">{site.interests}</p>
     <nav class="cta">
-      <a class="btn btn-primary" href="#games">Play My Games</a>
-      <a class="btn" href="#projects">Explore Projects</a>
+      <a class="btn btn-primary" href="#projects">Explore projects</a>
+      <a class="btn" href="#games">Play my games</a>
       <a class="btn" href={site.contact.resume} download>Resume</a>
     </nav>
   </div>
@@ -50,14 +51,10 @@ import { site } from '../data/site';
     color: transparent;
     filter: drop-shadow(0 0 26px rgba(255, 154, 60, 0.28));
   }
-  .tagline {
-    color: var(--accent-soft);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    font-size: 0.92rem;
-    margin: 0 0 1.1rem;
-  }
-  .intro { color: var(--muted); margin: 0 auto 2rem; max-width: 620px; }
+  .intro, .interests { max-width: 58ch; margin-inline: auto; text-wrap: pretty; }
+  .intro { font-size: clamp(1.05rem, 2vw, 1.25rem); margin-bottom: .65rem; }
+  .interests { color: #c4cad7; margin-top: 0; margin-bottom: 1.5rem; }
+  .hero-content { padding-top: 7rem; background: radial-gradient(ellipse, rgba(6,8,16,.94) 24%, transparent 75%); }
   .cta { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
   .scroll-hint {
     position: absolute;
