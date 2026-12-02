@@ -10,7 +10,7 @@ export interface LinkEntry {
 
 export const site = {
   name: 'Pratyush Upadhyay',
-  tagline: 'Backend engineer',
+  tagline: 'My Portfolio',
   intro: 'Hi, I’m Pratyush. I like figuring out what happens when a system outgrows its original design. At Meesho, I moved the cataloguing service to a new Elasticsearch cluster without downtime and cut its monthly infrastructure cost nearly in half. These days I use AI agents to build, test, and review software faster, and I own what ships. Outside of tech, I read about neuroscience, philosophy, metaphysics, and astronomy. I play chess and competitive badminton, and race weekends usually revolve around F1.',
   education: 'IIIT Bangalore — Integrated M.Tech, Computer Science (2019–2024)',
   work: {
