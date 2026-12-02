@@ -11,7 +11,7 @@ export interface LinkEntry {
 export const site = {
   name: 'Pratyush Upadhyay',
   tagline: 'Backend engineer',
-  intro: 'Hi, I’m Pratyush. I’ve scaled distributed systems, and I like owning a problem from the first design decision through to production. I use AI agents to help me build, test, and review changes so I can ship faster and still trust what goes out. Outside of tech, I read about neuroscience, philosophy, metaphysics, and astronomy. I also play chess and competitive badminton, and on race weekends I’m usually watching F1.',
+  intro: 'Hi, I’m Pratyush. I like figuring out what happens when a system outgrows its original design. At Meesho, I moved the cataloguing service to a new Elasticsearch cluster without downtime and cut its monthly infrastructure cost nearly in half. These days I use AI agents to build, test, and review software faster, and I own what ships. Outside of tech, I read about neuroscience, philosophy, metaphysics, and astronomy. I play chess and competitive badminton, and race weekends usually revolve around F1.',
   education: 'IIIT Bangalore — Integrated M.Tech, Computer Science (2019–2024)',
   work: {
     company: 'Meesho',
@@ -20,11 +20,6 @@ export const site = {
       { title: 'SDE Intern', period: 'Jan 2024 – Jun 2024' },
     ],
     highlights: [
-      {
-        title: 'Zero-downtime Elasticsearch migration',
-        detail:
-          'Moved supplier search to a self-hosted Elasticsearch cluster without downtime. Dual writes and Kafka replay kept the index in sync during the move. Monthly costs fell from $5,087 to $2,600.',
-      },
       {
         title: 'Autonomous coverage agent',
         detail:

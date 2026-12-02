@@ -10,13 +10,14 @@ import { site } from '../data/site';
 <Layout title={`${site.name} — Backend Engineer`} description={site.intro}>
   <Hero />
   <main>
-    <Section id="games" title="Playable games" sub="Game development">
-      <div class="games-grid">{projects.filter(p => p.group === 'Games').map(project => <ProjectCard {project} />)}</div>
+    <Section id="featured" title="Selected work" sub="Engineering & product">
+      <article class="migration">
+        <div><p class="metric">49% lower</p><span>monthly infrastructure cost</span></div>
+        <div><h3>Moving the cataloguing service without downtime</h3>
+        <p>Dual writes and Kafka replay kept the Elasticsearch index in sync during the move. Monthly costs fell from $5,087 to $2,600.</p></div>
+      </article>
+      <div class="games-grid">{projects.filter(p => p.headline).reverse().map(project => <ProjectCard {project} />)}</div>
     </Section>
-    <Section id="projects" title="Apps & engineering" sub="Project collection">
-      <div class="games-grid">{projects.filter(p => p.group !== 'Games').map(project => <ProjectCard {project} />)}</div>
-    </Section>
-
     <Section id="work" title={site.work.company} sub="Experience">
       <div class="roles">
         {site.work.roles.map((role) => (
@@ -27,6 +28,17 @@ import { site } from '../data/site';
         {site.work.highlights.map((h) => <WorkCard title={h.title} detail={h.detail} />)}
       </div>
       <p class="edu">{site.education}</p>
+    </Section>
+
+    <Section id="projects" title="Project collection" sub="Games & engineering">
+      <h3 id="games">Playable games</h3>
+      <div class="games-grid">{projects.filter(p => p.group === 'Games').map(project => <ProjectCard {project} />)}</div>
+      <h3 class="engineering">Engineering projects</h3>
+      {projects.filter(p => !p.demo).map(project => (
+        <article class="source-row"><div><h4>{project.title}</h4><p>{project.description}</p></div>
+          <div class="row-links"><a href={project.image}>Preview</a><a href={project.source}>Source ↗</a></div>
+        </article>
+      ))}
     </Section>
 
     <Section id="skills" title="Skills" sub="Technical toolkit">
@@ -55,6 +67,15 @@ import { site } from '../data/site';
   </main>
 
   <style>
+    .migration { display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:2rem; padding:clamp(1.4rem,4vw,3rem); margin:1.6rem 0; border:1px solid var(--border); border-radius:16px; background:linear-gradient(115deg,#302016,#10121e 65%); }
+    .metric { margin:0; color:var(--accent-soft); font-size:clamp(2.2rem,5vw,4rem); font-weight:700; line-height:1.1; }
+    .migration h3 { margin:0; font-size:clamp(1.4rem,3vw,2rem); }
+    .migration p:last-child,.source-row p { color:var(--muted); margin:.45rem 0 0; }
+    .engineering { margin:3rem 0 1rem; }
+    .source-row { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1.15rem 0; border-top:1px solid var(--border); }
+    .source-row h4 { margin:0; font-size:1.1rem; }
+    .row-links { display:flex; gap:1rem; white-space:nowrap; }
+    @media(max-width:640px) { .migration { grid-template-columns:1fr; } .source-row { align-items:flex-start; flex-direction:column; gap:.4rem; } }
     .games-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));

@@ -45,15 +45,19 @@
     "group": "Apps",
     "image": "/screenshots/the-stacks.jpg",
     "source": "https://github.com/pratyu2364-prime/the-stacks",
-    "demo": "https://pratyu2364-prime.github.io/the-stacks/"
+    "demo": "https://pratyu2364-prime.github.io/the-stacks/",
+    "headline": "A reading tracker you can walk through",
+    "demoLabel": "Open The Stacks"
   },
   {
     "title": "Chashma Ghar",
-    "description": "Explore a clickable optical retail prototype for managing the day-to-day work of an eyewear store.",
+    "description": "I built self-hosted billing software for optical shop owners. The public prototype lets you explore the shop workflow.",
     "group": "Apps",
     "image": "/screenshots/chashma-ghar-preview.jpg",
     "source": "https://github.com/pratyu2364-prime/chashma-ghar-preview",
-    "demo": "https://pratyu2364-prime.github.io/chashma-ghar-preview/"
+    "demo": "https://pratyu2364-prime.github.io/chashma-ghar-preview/",
+    "headline": "Billing software for optical shops",
+    "demoLabel": "Explore the prototype"
   },
   {
     "title": "Job Hunt",

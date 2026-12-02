@@ -3,72 +3,29 @@ import BlackHole from './BlackHole.astro';
 import { site } from '../data/site';
 ---
 <header class="hero" id="top">
-  <BlackHole />
+  <div class="art"><BlackHole /></div>
   <div class="hero-content">
     <p class="kicker">{site.tagline}</p>
     <h1>{site.name}</h1>
 
     <p class="intro">{site.intro}</p>
     <nav class="cta">
-      <a class="btn btn-primary" href="#projects">Explore projects</a>
-      <a class="btn" href="#games">Play my games</a>
-      <a class="btn" href={site.contact.resume} download>Resume</a>
+      <a class="btn btn-primary" href="#featured">Explore my work</a>
+      <a class="btn" href={site.contact.resume} download>Résumé</a>
     </nav>
   </div>
-  <a class="scroll-hint" href="#games" aria-label="Scroll down">▾</a>
 </header>
-
 <style>
-  .hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-  }
-  .hero-content {
-    position: relative;
-    text-align: center;
-    padding: 0 1.5rem 13vh;
-    max-width: 760px;
-  }
-  .kicker {
-    color: var(--muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    margin: 0 0 0.8rem;
-  }
-  h1 {
-    font-size: clamp(2.4rem, 7vw, 4.2rem);
-    font-weight: 700;
-    margin: 0 0 0.5rem;
-    background: linear-gradient(96deg, #ffffff 25%, var(--accent-soft) 65%, var(--accent) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    filter: drop-shadow(0 0 26px rgba(255, 154, 60, 0.28));
-  }
-  .intro { max-width: 58ch; margin-inline: auto; text-wrap: pretty; }
-  .intro { font-size: clamp(1.05rem, 2vw, 1.25rem); margin-bottom: 1.5rem; }
-  .hero-content { padding-top: 7rem; background: radial-gradient(ellipse, rgba(6,8,16,.94) 24%, transparent 75%); }
-  .cta { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
-  .scroll-hint {
-    position: absolute;
-    bottom: 2.5vh;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 1.4rem;
-    animation: bob 2.2s ease-in-out infinite;
-  }
-  @keyframes bob {
-    0%, 100% { transform: translate(-50%, 0); opacity: 0.6; }
-    50% { transform: translate(-50%, 8px); opacity: 1; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .scroll-hint { animation: none; }
+  .hero { position:relative; isolation:isolate; overflow:hidden; display:grid; align-items:center; min-height:85svh; padding:8rem max(1.5rem,calc((100vw - 1032px)/2)) 4rem; }
+  .art { position:absolute; inset:0 -8% 0 42%; z-index:-1; mask-image:linear-gradient(90deg,transparent,black 22%); }
+  .hero-content { width:min(54vw,570px); }
+  .kicker { color:var(--accent); letter-spacing:.2em; text-transform:uppercase; font-size:.8rem; }
+  h1 { font-size:clamp(3rem,6vw,5.4rem); line-height:1; letter-spacing:-.06em; margin:.4em 0; }
+  .intro { color:#cdd1dd; font-size:1.05rem; line-height:1.7; text-wrap:pretty; }
+  .cta { display:flex; flex-wrap:wrap; gap:.85rem; margin-top:1.6rem; }
+  @media(max-width:720px) {
+    .hero { padding-top:12rem; }
+    .hero-content { width:100%; }
+    .art { inset:-1rem -10% auto 20%; height:19rem; mask-image:linear-gradient(black 30%,transparent 95%); }
   }
 </style>
