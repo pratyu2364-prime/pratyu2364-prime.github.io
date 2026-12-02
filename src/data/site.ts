@@ -10,36 +10,36 @@ export interface LinkEntry {
 
 export const site = {
   name: 'Pratyush Upadhyay',
-  tagline: 'Backend engineer at Meesho',
-  intro: 'Hi, I’m Pratyush. I like figuring out complex problems, especially how to keep distributed systems running smoothly as they grow.',
-  interests: 'Lately I’ve been exploring human behaviour, neuroscience, advanced maths and economics. Away from the keyboard, I play chess and competitive badminton, and I watch F1.',
+  tagline: 'Backend engineer',
+  intro: 'Hi, I’m Pratyush. I’m happiest when I have a tricky problem to untangle. At Meesho, that often meant figuring out how to keep distributed systems reliable as they grew.',
+  interests: 'Lately I’ve been reading about human behaviour and neuroscience, with detours into advanced maths and economics. I play chess and competitive badminton, and on race weekends I follow F1.',
   education: 'IIIT Bangalore — Integrated M.Tech, Computer Science (2019–2024)',
   work: {
     company: 'Meesho',
     roles: [
-      { title: 'Software Development Engineer — Backend', period: 'Jul 2024 – Present' },
+      { title: 'Software Development Engineer — Backend', period: 'Jul 2024 – Aug 2026' },
       { title: 'SDE Intern', period: 'Jan 2024 – Jun 2024' },
     ],
     highlights: [
       {
         title: 'Zero-downtime Elasticsearch migration',
         detail:
-          'Led migration of supplier-search off managed Elastic.co to a self-hosted stack — dual-write, snapshot/restore + reindexing, Kafka offset replay. ~49% cost cut ($5,087 → $2,600/mo).',
+          'Moved supplier search to a self-hosted Elasticsearch cluster without downtime. Dual writes and Kafka replay kept the index in sync during the move. Monthly costs fell from $5,087 to $2,600.',
       },
       {
         title: 'Autonomous coverage agent',
         detail:
-          'Authored Claude Code skills and agentic tooling adopted org-wide, including an autonomous coverage agent (parallel sub-agents driving CI via MCP) and an assertion auditor that surfaced a platform-level test-validation bug.',
+          'Built a coverage agent that runs CI checks in parallel and an auditor that caught a bug in how the platform validated tests. Teams across Meesho adopted the tooling.',
       },
       {
         title: 'Concurrency-safe report framework',
         detail:
-          'Architected async report generation with version-based optimistic locking, idempotent job orchestration, and conflict-aware retries for reliable downloads under concurrent access.',
+          'Built a framework for generating reports in the background. Version checks and retry-safe jobs kept downloads reliable when requests overlapped.',
       },
       {
         title: 'Config-driven ingestion framework',
         detail:
-          'Generic cron ingestion: Presto sources → normalized Kafka events → idempotent MongoDB upserts. New data sources onboard with minimal code.',
+          'Built a scheduled pipeline that turned Presto data into Kafka events and wrote them to MongoDB. Teams could add sources through configuration, and retries avoided duplicate records.',
       },
     ] satisfies WorkHighlight[],
   },
