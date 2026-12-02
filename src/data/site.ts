@@ -11,8 +11,7 @@ export interface LinkEntry {
 export const site = {
   name: 'Pratyush Upadhyay',
   tagline: 'Backend engineer',
-  intro: 'Hi, I’m Pratyush. I’m happiest when I have a tricky problem to untangle. At Meesho, that often meant figuring out how to keep distributed systems reliable as they grew.',
-  interests: 'Lately I’ve been reading about human behaviour and neuroscience, with detours into advanced maths and economics. I play chess and competitive badminton, and on race weekends I follow F1.',
+  intro: 'Hi, I’m Pratyush. I’ve scaled distributed systems, and I like owning a problem from the first design decision through to production. I use AI agents to help me build, test, and review changes so I can ship faster and still trust what goes out. Outside of tech, I read about neuroscience, philosophy, metaphysics, and astronomy. I also play chess and competitive badminton, and on race weekends I’m usually watching F1.',
   education: 'IIIT Bangalore — Integrated M.Tech, Computer Science (2019–2024)',
   work: {
     company: 'Meesho',
