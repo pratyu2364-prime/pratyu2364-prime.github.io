@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Pratyush Upadhyay</title>
+  <rect width="32" height="32" rx="6" fill="#10131d"/>
+  <g fill="none" stroke-width="3.5" stroke-linejoin="round">
+    <path stroke="#fff2df" d="M5 25V7h5a5 5 0 0 1 0 10H5"/>
+    <path stroke="#ffad54" d="M18 7v13a4.5 4.5 0 0 0 9 0V7"/>
+  </g>
+</svg>
