@@ -18,6 +18,11 @@ import { site } from '../data/site';
       </article>
       <div class="games-grid">{projects.filter(p => p.headline).reverse().map(project => <ProjectCard {project} />)}</div>
     </Section>
+    <section class="build-note" aria-labelledby="why-i-build">
+      <h2 id="why-i-build">Why I build</h2>
+      <p>I’ve always had more ideas than time to try them. With AI, it’s easier to turn something I’ve been picturing into something I can actually use. It’s changed how I learn, too. Whether I’m trying to make sense of a new breakthrough or digging into a niche subject that deserves more attention, I find myself asking one more question than I used to.</p>
+    </section>
+
     <Section id="work" title={site.work.company} sub="Experience">
       <div class="roles">
         {site.work.roles.map((role) => (
@@ -67,6 +72,9 @@ import { site } from '../data/site';
   </main>
 
   <style>
+    .build-note { max-width: 68ch; margin: 0 auto; padding: 1rem 1.5rem; }
+    .build-note h2 { font-size: 1.55rem; margin: 0 0 .65rem; }
+    .build-note p { border-left: 2px solid var(--accent); padding-left: 1rem; margin: 0; line-height: 1.75; }
     .migration { display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:2rem; padding:clamp(1.4rem,4vw,3rem); margin:1.6rem 0; border:1px solid var(--border); border-radius:16px; background:linear-gradient(115deg,#302016,#10121e 65%); }
     .metric { margin:0; color:var(--accent-soft); font-size:clamp(2.2rem,5vw,4rem); font-weight:700; line-height:1.1; }
     .migration h3 { margin:0; font-size:clamp(1.4rem,3vw,2rem); }
