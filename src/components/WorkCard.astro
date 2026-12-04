@@ -1,16 +1,17 @@
 ---
-interface Props {
-  title: string;
-  detail: string;
-}
-const { title, detail } = Astro.props;
+interface Props { title: string; summary: string; detail: string }
+const { title, summary, detail } = Astro.props;
 ---
-<article class="card">
-  <h3>{title}</h3>
-  <p>{detail}</p>
-</article>
-
+<details>
+  <summary><span>{title}</span></summary>
+  <div><p>{summary}</p><p>{detail}</p></div>
+</details>
 <style>
-  h3 { margin: 0 0 0.5rem; color: var(--accent-soft); font-size: 1.05rem; }
-  p { margin: 0; color: var(--text); font-size: 0.95rem; }
+  details { border-bottom:1px solid var(--border); }
+  summary { cursor:pointer; padding:.95rem .35rem; font-weight:600; }
+  summary::marker { color:var(--accent); }
+  summary span { padding-left:.3rem; }
+  summary:hover, details[open] summary { color:var(--accent-soft); }
+  div { max-width:75ch; padding:0 1.4rem .85rem; }
+  p { margin:0 0 .7rem; color:var(--muted); }
 </style>
