@@ -14,7 +14,11 @@ import { site } from '../data/site';
       <article class="migration">
         <div><p class="metric">49% lower</p><span>monthly infrastructure cost</span></div>
         <div><h3>Moving the cataloguing service without downtime</h3>
-        <p>Dual writes and Kafka replay kept the Elasticsearch index in sync during the move. Monthly costs fell from $5,087 to $2,600.</p></div>
+        <p>Dual writes and Kafka replay kept the Elasticsearch index in sync during the move. </p>
+        <dl class="costs" aria-label="Monthly infrastructure cost in US dollars">
+          <div><dt>Before</dt><dd><span class="cost-bar"></span>$5,087</dd></div>
+          <div><dt>After</dt><dd><span class="cost-bar after"></span>$2,600</dd></div>
+        </dl></div>
       </article>
       <div class="games-grid">{projects.filter(p => p.headline).reverse().map(project => <ProjectCard {project} />)}</div>
     </Section>
@@ -83,6 +87,12 @@ import { site } from '../data/site';
     .build-note h2 { font-size: 1.55rem; margin: 0 0 .65rem; }
     .build-note p { border-left: 2px solid var(--accent); padding-left: 1rem; margin: 0; line-height: 1.75; }
     .migration { display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:2rem; padding:clamp(1.4rem,4vw,3rem); margin:1.6rem 0; border:1px solid var(--border); border-radius:16px; background:linear-gradient(115deg,#302016,#10121e 65%); }
+    .costs { display:grid; gap:.5rem; margin:1.25rem 0 0; }
+    .costs div { display:grid; grid-template-columns:3.3rem 1fr; align-items:center; }
+    .costs dt { font-size:.9rem; color:var(--muted); }
+    .costs dd { margin:0; display:flex; align-items:center; gap:.65rem; font-variant-numeric:tabular-nums; }
+    .cost-bar { width:calc(100% - 4.5rem); height:.45rem; border-radius:2px; background:#868c9d; }
+    .cost-bar.after { width:calc((100% - 4.5rem) * .5111); background:var(--accent); }
     .metric { margin:0; color:var(--accent-soft); font-size:clamp(2.2rem,5vw,4rem); font-weight:700; line-height:1.1; }
     .migration h3 { margin:0; font-size:clamp(1.4rem,3vw,2rem); }
     .migration p:last-child,.source-row p { color:var(--muted); margin:.45rem 0 0; }

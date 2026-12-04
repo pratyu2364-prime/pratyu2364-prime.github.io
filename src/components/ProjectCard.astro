@@ -4,7 +4,9 @@ interface Props { project: (typeof projects)[number] }
 const { project } = Astro.props;
 ---
 <article class="card project">
-  <img src={project.image} alt={project.title + (project.demo ? ' in use' : ' public repository')} loading="lazy" width="960" height="540" />
+  <a class="preview" href={project.image} aria-label={'View full screenshot of ' + project.title}>
+    <img src={project.image} alt={project.title + (project.demo ? ' in use' : ' public repository')} loading="lazy" width="960" height="540" />
+  </a>
   <div class="body">
     <small>{project.headline ? project.title : project.group}</small>
     <h3>{project.headline ?? project.title}</h3>
@@ -17,7 +19,9 @@ const { project } = Astro.props;
 </article>
 <style>
   .project {padding:0;overflow:hidden;display:flex;flex-direction:column}
-  img {width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
+  .preview { display:block; background:#10131b; border-bottom:1px solid var(--border); cursor:zoom-in; }
+  .preview:focus-visible { outline-offset:-3px; }
+  img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
   .body {padding:1.25rem;display:flex;flex:1;flex-direction:column}
   small {color:var(--accent);text-transform:uppercase;letter-spacing:.14em}
   h3 {font-size:1.35rem;line-height:1.2;margin:.45rem 0}
