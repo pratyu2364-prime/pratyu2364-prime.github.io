@@ -1,5 +1,6 @@
 ---
 import BlackHole from './BlackHole.astro';
+import Galaxies from './Galaxies.astro';
 import { site } from '../data/site';
 ---
 <header class="hero" id="top">
@@ -13,6 +14,7 @@ import { site } from '../data/site';
       <a class="btn btn-primary" href="#featured">Explore my work</a>
       <a class="btn" href={site.contact.resume} download>Résumé</a>
     </nav>
+    <Galaxies />
   </div>
 </header>
 <style>
