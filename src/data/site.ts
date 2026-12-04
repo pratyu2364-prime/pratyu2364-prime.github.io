@@ -6,7 +6,7 @@ export interface LinkEntry {
 export const site = {
   name: 'Pratyush Upadhyay',
   tagline: 'My Portfolio',
-  intro: 'Hi, I’m Pratyush. I like figuring out what happens when a system outgrows its original design. At Meesho, I moved supplier search to a new Elasticsearch cluster and cut its monthly infrastructure cost nearly in half. These days I use AI agents to build, test, and review software faster, and I own what ships. Outside of tech, I read about neuroscience, philosophy, metaphysics, and astronomy. I play chess and competitive badminton, and race weekends usually revolve around F1.',
+  intro: 'Hi, I’m Pratyush. I like figuring out what happens when a system outgrows its original design. At Meesho, I moved the inventory service to a new Elasticsearch cluster and cut its monthly infrastructure cost nearly in half. These days I use AI agents to build, test, and review software faster, and I own what ships. Outside of tech, I read about neuroscience, philosophy, metaphysics, and astronomy. I play chess and competitive badminton, and race weekends usually revolve around F1.',
   education: { institute: 'IIIT Bangalore', degree: 'Integrated M.Tech, Computer Science', years: '2019–2024', cgpa: '3.42/4' },
   work: {
     company: 'Meesho',
@@ -41,11 +41,11 @@ export const site = {
     ]
   },
   {
-    "area": "Supplier search and warehouse operations",
+    "area": "Inventory and warehouse operations",
     "items": [
       {
-        "title": "Moving supplier search to a new Elasticsearch cluster",
-        "summary": "I migrated supplier search away from a direct Elasticsearch connection. Monthly infrastructure cost fell from $5,087 to $2,600, roughly 49%.",
+        "title": "Moving the inventory service to a new Elasticsearch cluster",
+        "summary": "I migrated the inventory service away from a direct Elasticsearch connection. Monthly infrastructure cost fell from $5,087 to $2,600, roughly 49%.",
         "detail": "The first cutover surfaced problems under load. I reverted the change, corrected the configuration and reapplied it in stages. Once reads and writes went through the new search layer, I removed the old connection."
       },
       {
