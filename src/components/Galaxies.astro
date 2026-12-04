@@ -2,6 +2,10 @@
   <img class="spiral" src="/galaxy-0.webp" alt="" />
   <img class="disk" src="/galaxy-1.webp" alt="" />
   <img class="elliptical" src="/galaxy-2.webp" alt="" />
+  <img class="distant-spiral" src="/galaxy-0.webp" alt="" />
+  <img class="silver-disk" src="/galaxy-1.webp" alt="" />
+  <img class="companion" src="/galaxy-2.webp" alt="" />
+  <img class="amber-spiral" src="/galaxy-0.webp" alt="" />
 </div>
 <style>
   .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -9,6 +13,10 @@
   .spiral { top: 12%; left: -2%; rotate: -24deg; }
   .disk { right: -1%; bottom: 10%; rotate: -18deg; animation-delay: -31s; }
   .elliptical { left: 17%; bottom: 24%; width: clamp(5rem, 9vw, 10rem); opacity: .42; animation-delay: -14s; }
+  .distant-spiral { right: 9%; top: 17%; width: clamp(4rem, 8vw, 8rem); rotate: 43deg; opacity: .55; animation-delay: -25s; }
+  .silver-disk { left: 3%; top: 48%; width: clamp(5rem, 11vw, 11rem); rotate: 32deg; filter: saturate(.45); animation-delay: -39s; }
+  .companion { right: 6%; top: 23%; width: clamp(2rem, 4vw, 4rem); opacity: .48; animation-delay: -18s; }
+  .amber-spiral { left: 48%; bottom: 3%; width: clamp(5rem, 10vw, 10rem); rotate: -52deg; filter: sepia(.65); animation-delay: -47s; }
   @keyframes drift { from { transform: translate(-5px, 4px) rotate(-3deg); } to { transform: translate(9px, -7px) rotate(4deg); } }
   @media (prefers-reduced-motion: reduce) { img { animation: none; } }
 </style>

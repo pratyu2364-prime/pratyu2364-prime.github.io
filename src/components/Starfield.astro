@@ -24,11 +24,11 @@
   function resize() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    const count = Math.floor((canvas.width * canvas.height) / 4100);
+    const count = Math.min(1400, Math.ceil((canvas.width * canvas.height) / 1900));
     stars = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: 0.32 + Math.random() ** 3 * 1.15,
+      r: 0.35 + Math.random() ** 4 * 1.5,
       color: ['#adc9ff', '#dae5ff', '#fff0d4'][Math.floor(Math.random() * 3)],
       p: Math.random() * Math.PI * 2,
       s: Math.random() * 0.05 + 0.01,
