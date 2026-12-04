@@ -1,23 +1,14 @@
----
-const galaxies = [
-  {name:'Pinwheel',shape:'Face-on spiral', detail:'Seen face-on, spiral arms curve around a bright central bulge.'},
-  {name:'Sombrero',shape:'Edge-on disk', detail:'Seen nearly edge-on, a dark dust lane cuts across the bright disk.'},
-  {name:'M87',shape:'Elliptical galaxy', detail:'Its stars form a smooth, rounded glow that grows brighter toward the centre.'},
-];
----
-<div class="galaxies" aria-label="Explore three galaxy illustrations" role="group">
-  {galaxies.map((g,i)=><button popovertarget={'galaxy-'+i} aria-label={'Explore '+g.name}><img src={'/galaxy-'+i+'.webp'} alt="" width="76" height="48"/><span>{g.name}</span></button>)}
-  {galaxies.map((g,i)=><aside popover="auto" id={'galaxy-'+i} aria-label={g.name}><img src={'/galaxy-'+i+'.webp'} alt={g.shape} width="240" height="152"/><h2>{g.name}</h2><strong>{g.shape}</strong><p>{g.detail}</p><button popovertarget={'galaxy-'+i} popovertargetaction="hide">Close</button></aside>)}
+<div class="sky" aria-hidden="true">
+  <img class="spiral" src="/galaxy-0.webp" alt="" />
+  <img class="disk" src="/galaxy-1.webp" alt="" />
+  <img class="elliptical" src="/galaxy-2.webp" alt="" />
 </div>
 <style>
-.galaxies {display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
-button {cursor:pointer;font:inherit;color:var(--text);background:transparent;border:1px solid transparent;border-radius:.6rem}
-button:hover,button:focus-visible {border-color:var(--border);background:var(--card)}
-.galaxies>button {display:grid;justify-items:center;font-size:.84rem;color:var(--muted)}
-img {object-fit:contain}
-aside {max-width:min(23rem,90vw);text-align:center;color:var(--text);background:#101421;border:1px solid var(--border);border-radius:1rem;padding:1.5rem}
-aside::backdrop {background:#03050bbb}
-aside h2,aside p {margin:.5rem 0}
-aside strong {color:var(--accent-soft)}
-aside button {margin-top:.6rem;border-color:var(--border);padding:.3rem 1rem}
+  .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  img { position: absolute; width: clamp(7rem, 17vw, 19rem); opacity: .65; animation: drift 58s ease-in-out infinite alternate; }
+  .spiral { top: 12%; left: -2%; rotate: -24deg; }
+  .disk { right: -1%; bottom: 10%; rotate: -18deg; animation-delay: -31s; }
+  .elliptical { left: 17%; bottom: 24%; width: clamp(5rem, 9vw, 10rem); opacity: .42; animation-delay: -14s; }
+  @keyframes drift { from { transform: translate(-5px, 4px) rotate(-3deg); } to { transform: translate(9px, -7px) rotate(4deg); } }
+  @media (prefers-reduced-motion: reduce) { img { animation: none; } }
 </style>
