@@ -1,6 +1,4 @@
 ---
-import Starfield from '../components/Starfield.astro';
-import Galaxies from "../components/Galaxies.astro";
 import Nav from '../components/Nav.astro';
 import '../styles/global.css';
 
@@ -26,50 +24,7 @@ const { title, description } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <div class="nebula" aria-hidden="true"></div>
-    <Galaxies />
-    <Starfield />
     <Nav />
     <slot />
-
-    <style>
-      .nebula {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background: #060810 url('/galactic-dust.webp') center / cover no-repeat;
-      }
-    </style>
-
-    <script>
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduced) {
-        const sections = document.querySelectorAll('.section');
-        const targets: HTMLElement[] = [];
-        sections.forEach((sec) => {
-          const els = sec.querySelectorAll<HTMLElement>(
-            '.section-sub, .section-title, .card, .skill-group, .roles, .edu, .contact-line, .contact-links, .footer'
-          );
-          els.forEach((el, i) => {
-            el.classList.add('reveal');
-            el.style.transitionDelay = `${Math.min(i, 6) * 70}ms`;
-            targets.push(el);
-          });
-        });
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) {
-                (e.target as HTMLElement).classList.add('in');
-                io.unobserve(e.target);
-              }
-            }
-          },
-          { threshold: 0.12 }
-        );
-        targets.forEach((el) => io.observe(el));
-      }
-    </script>
   </body>
 </html>

@@ -14,11 +14,20 @@ import { site } from '../data/site';
       <article class="migration">
         <div><p class="metric">49% lower</p><span>monthly infrastructure cost</span></div>
         <div><h3>Moving the inventory service to a new Elasticsearch cluster</h3>
-        <p>A staged cutover moved reads and writes to the new search layer before the old connection was retired.</p>
+        <p>The first cutover surfaced problems under load. I rolled it back, corrected the configuration and moved reads and writes in stages. Once both paths used the new search layer, I retired the old connection.</p>
         <dl class="costs" aria-label="Monthly infrastructure cost in US dollars">
           <div><dt>Before</dt><dd><span class="cost-bar"></span>$5,087</dd></div>
           <div><dt>After</dt><dd><span class="cost-bar after"></span>$2,600</dd></div>
         </dl></div>
+      </article>
+      <article class="report-study">
+        <div><h3>Inside a supplier report</h3>
+        <p>A supplier could request the same download while a large query was still running. At over 100 downloads a week, the reporting flow had to handle overlapping jobs safely.</p></div>
+        <div class="stages">
+          <details open><summary>Generate in the background</summary><p>Orders, returns and inventory reports ran as background jobs so a supplier could retry a download during generation.</p></details>
+          <details><summary>Check the version before publishing</summary><p>Version checks kept overlapping jobs from publishing inconsistent results.</p></details>
+          <details><summary>Serve interactive reads</summary><p>A scheduled pipeline carried query results through Kafka into MongoDB. The warehouse tab saw around 10,000 visits a day.</p></details>
+        </div>
       </article>
       <div class="games-grid">{projects.filter(p => p.headline).reverse().map(project => <ProjectCard {project} />)}</div>
     </Section>
@@ -81,7 +90,7 @@ import { site } from '../data/site';
         ))}
         <a class="btn btn-primary" href={site.contact.resume} download>Download Resume</a>
       </div>
-      <footer class="footer">© {new Date().getFullYear()} {site.name} · built with Astro and one black hole</footer>
+      <footer class="footer">© {new Date().getFullYear()} {site.name} · built with Astro </footer>
     </Section>
   </main>
 
@@ -89,7 +98,7 @@ import { site } from '../data/site';
     .build-note { max-width: 68ch; margin: 0 auto; padding: 1rem 1.5rem; }
     .build-note h2 { font-size: 1.55rem; margin: 0 0 .65rem; }
     .build-note p { border-left: 2px solid var(--accent); padding-left: 1rem; margin: 0; line-height: 1.75; }
-    .migration { display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:2rem; padding:clamp(1.4rem,4vw,3rem); margin:1.6rem 0; border:1px solid var(--border); border-radius:16px; background:linear-gradient(115deg,#302016,#10121e 65%); }
+    .migration { display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:2rem; padding:clamp(1.4rem,4vw,3rem); margin:1.6rem 0; border:1px solid var(--border); border-radius:3px; background:#252b28; }
     .costs { display:grid; gap:.5rem; margin:1.25rem 0 0; }
     .costs div { display:grid; grid-template-columns:3.3rem 1fr; align-items:center; }
     .costs dt { font-size:.9rem; color:var(--muted); }
@@ -99,6 +108,12 @@ import { site } from '../data/site';
     .metric { margin:0; color:var(--accent-soft); font-size:clamp(2.2rem,5vw,4rem); font-weight:700; line-height:1.1; }
     .migration h3 { margin:0; font-size:clamp(1.4rem,3vw,2rem); }
     .migration p:last-child,.source-row p { color:var(--muted); margin:.45rem 0 0; }
+    .report-study { display:grid; grid-template-columns:1fr 1.2fr; gap:clamp(1.5rem,5vw,4rem); margin:3rem 0; }
+    .report-study h3 { font:normal 2.2rem/1.1 Georgia,serif; margin:0; }
+    .report-study p { color:var(--muted); }
+    .stages details { border-top:1px solid var(--border); padding:.8rem 0; }
+    .stages summary { cursor:pointer; color:var(--accent-soft); }
+    @media(max-width:640px){ .report-study { grid-template-columns:1fr; } }
     .engineering { margin:3rem 0 1rem; }
     .source-row { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1.15rem 0; border-top:1px solid var(--border); }
     .source-row h4 { margin:0; font-size:1.1rem; }

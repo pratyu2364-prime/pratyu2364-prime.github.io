@@ -144,3 +144,17 @@ a { color: var(--accent-soft); }
   .btn, .card, .chip { transition: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+:root {
+  --bg: #191d1c;
+  --text: #f3f0e7;
+  --muted: #c0c5bd;
+  --accent: #d5c397;
+  --accent-soft: #eee1bf;
+  --card: #222725;
+  --border: #464c46;
+}
+.section-title {font:normal clamp(2.6rem,5vw,4.4rem)/1.05 Georgia,serif;letter-spacing:-.055em;background:none;color:var(--text);-webkit-text-fill-color:currentColor}
+.card,.btn,.chip {background:var(--card);border:1px solid var(--border);border-radius:3px;box-shadow:none}
+.btn-primary {background:var(--accent-soft);color:var(--bg)}
+.btn:hover,.card:hover {border-color:var(--accent);box-shadow:none;transform:none}
